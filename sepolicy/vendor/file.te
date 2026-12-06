@@ -21,4 +21,4 @@ type vendor_ntf_file, file_type;
 type proc_touchpanel, fs_type, proc_type;
 
 # Vibrator
-type vendor_sysfs_vibrator, fs_type, sysfs_type;
+type sysfs_vibrator_nt, fs_type, sysfs_type;

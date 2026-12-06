@@ -28,16 +28,17 @@
 /vendor/bin/ntf-service    u:object_r:vendor_ntf_exec:s0
 
 # Sensors
+/vendor/bin/hw/android\.hardware\.sensors-service\.nothing-multihal        u:object_r:hal_sensors_default_exec:s0
 /vendor/bin/hw/vendor\.noth\.hardware\.sensor\.sensor_extension-service    u:object_r:hal_sensors_default_exec:s0
 
 # Vibrator
 /dev/aac_richtap                                                       u:object_r:aac_richtap_device:s0
-/vendor/bin/hw/android\.hardware\.vibrator\.service\.nothing-rt_ics    u:object_r:hal_vibrator_default_exec:s0
+/dev/ics_sfdc                                                          u:object_r:aac_richtap_device:s0
+/vendor/bin/hw/android\.hardware\.vibrator\.service\.nothing[^/]*      u:object_r:hal_vibrator_default_exec:s0
 
 # NT
 /vendor/lib(64)?/libcam_nothing\.so                                    u:object_r:same_process_hal_file:s0
 /vendor/lib64/mt6878/libcam_nothing\.so                                u:object_r:same_process_hal_file:s0
-/vendor/lib(64)?/libmpbase\.so                                         u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libnoteengine\.so                                     u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libcamxextension_night\.so                            u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libportrait_repair_apu\.so                            u:object_r:same_process_hal_file:s0
@@ -45,14 +46,14 @@
 /vendor/lib(64)?/libjni_rater_api\.so                                  u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libstmobile_rater\.so                                 u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libwa_rtdof\.so                                       u:object_r:same_process_hal_file:s0
-/vendor/lib(64)?/libwa_sat\.so                                         u:object_r:same_process_hal_file:s0
-/vendor/lib64/libapu_mdw_batch\.so                                     u:object_r:same_process_hal_file:s0
-/vendor/lib64/7816-3-T1\.so                                            u:object_r:same_process_hal_file:s0
-/vendor/lib64/APUWareApusysAidlServer\.so                              u:object_r:same_process_hal_file:s0
-/vendor/lib64/APUWareUtilsAidlServer\.so                               u:object_r:same_process_hal_file:s0
-/vendor/lib64/libapu_mdw\.so                                           u:object_r:same_process_hal_file:s0
-/vendor/lib64/mt6878/libaidepth_tuning\.so                             u:object_r:same_process_hal_file:s0
-/vendor/lib64/android\.frameworks\.cameraservice\.device-V1-ndk\.so    u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libwa_sat\.so                                  u:object_r:same_process_hal_file:s0
+/vendor/lib64/libapu_mdw_batch\.so                              u:object_r:same_process_hal_file:s0
+/vendor/lib64/7816-3-T1\.so                                     u:object_r:same_process_hal_file:s0
+/vendor/lib64/APUWareApusysAidlServer\.so                       u:object_r:same_process_hal_file:s0
+/vendor/lib64/APUWareUtilsAidlServer\.so                        u:object_r:same_process_hal_file:s0
+/vendor/lib64/libapu_mdw\.so                                    u:object_r:same_process_hal_file:s0
+/vendor/lib64/mt6878/libaidepth_tuning\.so                      u:object_r:same_process_hal_file:s0
+/vendor/lib64/android.frameworks.cameraservice.common-V1-ndk.so u:object_r:same_process_hal_file:s0
 
 # ANC
 /vendor/lib(64)?/7816-3-T1\.so                                         u:object_r:same_process_hal_file:s0
