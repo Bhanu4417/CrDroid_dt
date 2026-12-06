@@ -23,4 +23,7 @@
 
     <!-- Default paddings for content around the corners. -->
     <dimen name="rounded_corner_content_padding">32dp</dimen>
+
+    <!-- Lower Quickstep stashed gesture handle pill slightly (default 24dp -> center 8dp) -->
+    <dimen name="taskbar_stashed_size">16dp</dimen>
 </resources>

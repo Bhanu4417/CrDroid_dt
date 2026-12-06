@@ -13,4 +13,6 @@
     <!-- Microns/ums (1000 um = 1mm) per pixel for the given device. If unspecified, UI that
          relies on this value will not be sized correctly. -->
     <item name="pixel_pitch" format="float" type="dimen">65.5</item>
+    <!-- Lower gesture navigation handle pill slightly toward bottom edge (default 10dp) -->
+    <dimen name="navigation_handle_bottom">6dp</dimen>
 </resources>
