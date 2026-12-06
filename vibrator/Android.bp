@@ -40,4 +40,3 @@ cc_library_shared {
     name: "libics_haptic",
     soc_specific: true,
 }
-
