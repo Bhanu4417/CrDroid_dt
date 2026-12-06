@@ -111,16 +111,14 @@ ODM_MANIFEST_ROW_FILES := $(DEVICE_PATH)/vintf/manifest_tms.xml
 ODM_MANIFEST_TUR_FILES := $(DEVICE_PATH)/vintf/manifest_tms.xml
 
 # Partitions
+ifeq ($(PRODUCT_SYSTEM_PARTITIONS_FILE_SYSTEM_TYPE),ext4)
+-include vendor/lineage/config/BoardConfigReservedSize.mk
+endif
 BOARD_FLASH_BLOCK_SIZE := 4096
 BOARD_BOOTIMAGE_PARTITION_SIZE := 67108864
 BOARD_DTBOIMG_PARTITION_SIZE := 8388608
 BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 67108864
 BOARD_INIT_BOOT_IMAGE_PARTITION_SIZE := 8388608
-
-ifeq ($(PRODUCT_SYSTEM_PARTITIONS_FILE_SYSTEM_TYPE),ext4)
--include vendor/lineage/config/BoardConfigReservedSize.mk
-endif
-
 BOARD_SUPER_PARTITION_SIZE := 9663676416
 BOARD_SUPER_PARTITION_GROUPS := nothing_dynamic_partitions
 BOARD_NOTHING_DYNAMIC_PARTITIONS_PARTITION_LIST := odm odm_dlkm product system system_dlkm system_ext vendor vendor_dlkm
@@ -157,7 +155,6 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 ENABLE_VENDOR_RIL_SERVICE := true
 
 # Platform
-TARGET_BOARD_INFO_FILE := $(DEVICE_PATH)/board-info.txt
 TARGET_BOARD_PLATFORM := mt6878
 
 # Recovery
@@ -235,3 +232,6 @@ WIFI_FEATURE_SUPPLICANT_11AX := true
 
 # Inherit the proprietary files
 include vendor/nothing/Galaga/BoardConfigVendor.mk
+
+# GMS
+-include vendor/pixel/gms/products/board.mk
