@@ -310,12 +310,6 @@
     },
     {
       "PowerHint": "GAME",
-      "Node": "GpuPwrLevel",
-      "Duration": 0,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "GAME",
       "Node": "MemFreq",
       "Duration": 0,
       "Value": "9999999999"
@@ -359,7 +353,7 @@
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GpuPwrLevel",
       "Duration": 0,
-      "Value": "6"
+      "Value": "0"
     }
   ]
 }

@@ -33,6 +33,11 @@ on init
     chown system system proc/haptic/f0
 #NT_EDIT BEE-447 add for aac richtap vibration end
 
+#NT_EDIT BEE-447 add for aac richtap vibration begin
+    chmod 0666 proc/haptic/f0
+    chown system system proc/haptic/f0
+#NT_EDIT BEE-447 add for aac richtap vibration end
+
 on late-init
     write /proc/bootprof "INIT:late-init"
 
