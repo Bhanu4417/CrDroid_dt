@@ -21,7 +21,7 @@ namespace_imports = [
     'device/nothing/Galaga',
     'hardware/mediatek',
     'hardware/mediatek/libion_mtk',
-    'hardware/mediatek/libmtkperf_client'
+    'hardware/mediatek/libmtkperf_client',
 ]
 
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
@@ -42,7 +42,6 @@ blob_fixups: blob_fixups_user_type = {
     'system_ext/lib64/libimsma.so': blob_fixup()
         .replace_needed('libsink.so', 'libsink-mtk.so'),
     'system_ext/lib64/libofflineproc_jni_aidl.so': blob_fixup()
-        .remove_needed('libgralloc_extra_sys.so')
         .clear_symbol_version('AHardwareBuffer_describe')
         .clear_symbol_version('AHardwareBuffer_lock')
         .clear_symbol_version('AHardwareBuffer_unlock'),

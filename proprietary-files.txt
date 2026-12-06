@@ -200,12 +200,13 @@ vendor/lib64/libbt-vendor.so
 vendor/firmware/BT_FW.cfg
 
 # Connectivity
+vendor/bin/conninfra_loader
 vendor/firmware/connfem.cfg
 vendor/firmware/conninfra.cfg
 vendor/lib64/libconnfem.so
 
 # Camera
-system/etc/morpho_image_refiner_tuning_params.xml
+system_ext/lib64/libmtkisp_metadata_sys.so
 system_ext/lib64/libofflineproc_jni_aidl.so
 system_ext/lib64/vendor.mediatek.hardware.camera.isphal-V1-ndk.so;MODULE_SUFFIX=_system_ext
 vendor/bin/hw/mt6878/camerahalserver:vendor/bin/hw/camerahalserver
@@ -728,7 +729,7 @@ vendor/lib64/vendor.mediatek.hardware.camera.security@1.0.so
 vendor/lib64/vendor.noth.hardware.camera-V1-ndk.so
 vendor/lib64/vendor.noth.hardware.camera-service-impl.so
 
-# Camera app
+# CameraX
 system_ext/etc/permissions/advancedSample_camera_extensions.xml
 system_ext/framework/androidx.camera.extensions.impl.advanced.jar
 system_ext/lib64/libencoderjpeg_jni.so
@@ -962,7 +963,7 @@ vendor/etc/camera/superiq_model_rear_uw
 vendor/etc/camera/vidhance.lic
 vendor/etc/camera/vidhance_calibration
 vendor/etc/default_pd_calibration.bin
-vendor/lib64/sr_models.bin:vendor/etc/camera/sr_models.bin;SYMLINK=vendor/lib64/sr_models.bin
+vendor/etc/license.lic
 
 # Camera firmware
 vendor/firmware/lib3a.ccu
@@ -1118,9 +1119,13 @@ vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Test_SIM2.xml
 vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Verizon_Wireless.xml
 vendor/etc/gnss/agps_profiles_conf2.xml
 vendor/etc/MNL_Config.xml
+vendor/etc/mpe.conf
 vendor/etc/slp_conf
 
 # Graphics
+system_ext/lib64/libged_sys.so
+system_ext/lib64/libgralloc_extra_sys.so
+system_ext/lib64/libsf_cpupolicy.so
 vendor/bin/hw/mt6878/android.hardware.graphics.allocator-V2-service-mediatek.mt6878:vendor/bin/hw/android.hardware.graphics.allocator-V2-service-mediatek
 vendor/bin/hw/android.hardware.graphics.composer@3.2-service
 vendor/etc/gralloc/cam.xml
@@ -1180,6 +1185,7 @@ system_ext/etc/init/init.vtservice.rc
 system_ext/etc/sysconfig/com.mediatek.ims.config.xml
 system_ext/framework/mediatek-ims-base.jar;BOOT_JAR
 system_ext/framework/mediatek-ims-extension-plugin.jar
+system_ext/framework/mediatek-telephony-base.jar;BOOT_JAR
 system_ext/lib64/libcomutils.so
 system_ext/lib64/libimsma.so
 system_ext/lib64/libimsma_adapt.so
@@ -1306,32 +1312,30 @@ vendor/lib64/tms-utils.so
 vendor/lib64/vendor.tms.tmsnfc_aidl-V1-ndk.so
 
 # NFC (configs)
-vendor/etc/SEC_THN31_FW_VTP.txt.bin:vendor/etc/SEC_THN31_FW_VTP.txt.bin
-vendor/etc/libese-tms.conf:vendor/etc/libese-tms.conf
-vendor/etc/libnfc-nci.conf:vendor/etc/libnfc-nci.conf
-vendor/etc/libnfc-tms.conf:vendor/etc/libnfc-tms.conf
-vendor/etc/libnfc-tms_RF.conf:vendor/etc/libnfc-tms_RF.conf
-vendor/etc/libnfc-tms_RF_EC2.conf:vendor/etc/libnfc-tms_RF_EC2.conf
-vendor/etc/libnfc-tms_RF_GB1.conf:vendor/etc/libnfc-tms_RF_GB1.conf
+vendor/etc/SEC_THN31_FW_VTP.txt.bin
+vendor/etc/libese-tms.conf
+vendor/etc/libnfc-tms.conf
+vendor/etc/libnfc-tms_RF.conf
+vendor/etc/libnfc-tms_RF_EC2.conf
+vendor/etc/libnfc-tms_RF_GB1.conf
 
 # NTCamera
 system/etc/sysconfig/nothing-hiddenapi-package-allowlist.xml
+system/etc/morpho_image_refiner_tuning_params.xml
 system/lib64/libnelib.so
+system_ext/etc/permissions/com.nothing.feature.xml
+system_ext/etc/permissions/gallery-google-lens-permissions.xml
+system_ext/etc/permissions/google-lens-permissions.xml
 system_ext/etc/permissions/privapp-permissions-NTCamera.xml
 system_ext/etc/permissions/privapp-permissions-NothingExperience.xml
 system_ext/priv-app/NTCamera/NTCamera.apk;OVERRIDES=Camera2,Aperture
-system_ext/priv-app/NTGallery/NTGallery.apk;OVERRIDES=Glimpse,Gallery,Gallery3D,GalleryNew3D,Gallery2
+system_ext/priv-app/NTGallery/NTGallery.apk;OVERRIDES=Glimpse,Gallery,Gallery3D,GalleryNew3D
 system_ext/priv-app/NothingExperience/NothingExperience.apk
 
 # NTF
 vendor/bin/ntf-service
 vendor/etc/init/init.ntf.rc
 vendor/lib64/libntf.so
-
-# NTFeature
-system_ext/etc/permissions/com.nothing.feature.xml
-system_ext/etc/permissions/gallery-google-lens-permissions.xml
-system_ext/etc/permissions/google-lens-permissions.xml
 
 # NVRAM
 vendor/bin/hw/vendor.mediatek.hardware.nvram-service
@@ -1399,10 +1403,8 @@ vendor/etc/init/mtkrild.rc
 vendor/etc/init/muxreport.rc
 vendor/lib64/libcarrierconfig.so
 vendor/lib64/libccci_util.so
-vendor/lib64/libforkexecwrap.so
 vendor/lib64/libgwsdv2-ril.so
 vendor/lib64/libgwsdv3-ril.so
-vendor/lib64/libifcutils_mtk.so
 vendor/lib64/libmipc.so
 vendor/lib64/libmnetlink_v104.so
 vendor/lib64/libmtk-ril.so
@@ -1447,16 +1449,13 @@ vendor/lib64/vendor.mediatek.hardware.mtkradioex.se-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.mtkradioex.sim-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.mtkradioex.smartratswitch-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.mtkradioex.voice-V1-ndk.so
+vendor/lib64/vendor.mediatek.hardware.netdagent-V1-ndk.so
+vendor/lib64/vendor.mediatek.hardware.netdagent@1.0.so
 
 # Radio (Configs)
 vendor/etc/ecc_list.xml
 vendor/etc/ecc_list_preference.xml
-vendor/etc/mpe.conf
 vendor/etc/vendor-apns-conf.xml
-vendor/etc/virtual-spn-conf-by-efgid1.xml
-vendor/etc/virtual-spn-conf-by-efpnn.xml
-vendor/etc/virtual-spn-conf-by-efspn.xml
-vendor/etc/virtual-spn-conf-by-imsi.xml
 
 # Secure Element
 vendor/bin/hw/android.hardware.secure_element@1.2-service-mediatek
@@ -1500,6 +1499,7 @@ vendor/etc/thermal/thermal_policy_12.conf
 vendor/etc/thermal/thermal_policy_13.conf
 vendor/etc/thermal/thermal_policy_14.conf
 vendor/etc/thermal/thermal_policy_15.conf
+vendor/lib64/libifcutils_mtk.so
 
 # Tether Offload
 vendor/bin/hw/tetheroffloadservice
@@ -1575,15 +1575,11 @@ vendor/firmware/haptic_config.bin
 
 # WiFi
 vendor/etc/init/init.wlan_drv.rc
-vendor/etc/vintf/manifest/CommandService.xml
-
 vendor/etc/wifi/p2p_supplicant_overlay.conf
 vendor/etc/wifi/wpa_supplicant.conf
 vendor/etc/wifi/wpa_supplicant_overlay.conf
-vendor/lib64/vendor.mediatek.hardware.netdagent-V1-ndk.so
-vendor/lib64/vendor.mediatek.hardware.netdagent@1.0.so
+vendor/lib64/libwifi-hal.so:vendor/lib64/libwifi-hal-mtk.so;FIX_SONAME
 
 # WiFi (Firmware)
 vendor/firmware/txpowerctrl.cfg
 vendor/firmware/wifi.cfg
-vendor/lib64/libwifi-hal.so:vendor/lib64/libwifi-hal-mtk.so;FIX_SONAME
