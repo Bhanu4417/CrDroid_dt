@@ -22,6 +22,7 @@ $(call inherit-product-if-exists, vendor/pixel/gms/products/gms.mk)
 
 TARGET_BOOT_ANIMATION_RES := 1080
 TARGET_HAS_UDFPS := true
+TARGET_BUILD_DEVICE_AS_WEBCAM := true
 
 PRODUCT_NAME := lineage_Galaga
 PRODUCT_DEVICE := Galaga
