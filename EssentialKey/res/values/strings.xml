@@ -13,14 +13,14 @@
     <string name="essential_key_screen_off_title">Allow when screen is off</string>
     <string name="essential_key_screen_off_summary">Trigger actions while the display is off</string>
     <string name="essential_key_pick_app">Choose app</string>
-    <string name="essential_key_pick_assistant">Choose assistant</string>
-    <string name="essential_key_system_assistant">System default assistant</string>
+    <string name="essential_key_pick_assistant">Choose AI assistant</string>
+    <string name="essential_key_system_assistant">Gemini</string>
     <string name="essential_key_other_app">Pick any installed app…</string>
 
     <string-array name="essential_key_action_entries">
         <item>None</item>
         <item>Open App</item>
-        <item>Launch Assistant</item>
+        <item>Launch Gemini</item>
         <item>Open Camera</item>
         <item>Toggle Flashlight</item>
         <item>Take Screenshot</item>

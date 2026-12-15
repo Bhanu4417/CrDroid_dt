@@ -267,9 +267,34 @@ public class KeyHandler implements DeviceKeyHandler {
 
     private void launchAssistant(String pkg) {
         wakeUpIfNeeded();
-        if (pkg != null && !pkg.isEmpty() && !Constants.SYSTEM_DEFAULT_ASSISTANT.equals(pkg)) {
+        if (pkg != null && !pkg.isEmpty()
+                && !Constants.SYSTEM_DEFAULT_ASSISTANT.equals(pkg)
+                && !Constants.GEMINI_PKG.equals(pkg)) {
             launchPackage(pkg);
             return;
+        }
+        // Prefer Gemini directly
+        PackageManager pm = mContext.getPackageManager();
+        Intent gemini = pm.getLaunchIntentForPackage(Constants.GEMINI_PKG);
+        if (gemini != null) {
+            gemini.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+            try {
+                mContext.startActivityAsUser(gemini, UserHandle.CURRENT);
+                return;
+            } catch (Exception e) {
+                Log.w(TAG, "Failed to launch Gemini app", e);
+            }
+        }
+        // Try Gemini voice overlay inside Google app
+        try {
+            Intent robin = new Intent();
+            robin.setClassName(
+                    "com.google.android.googlequicksearchbox",
+                    "com.google.android.apps.search.assistant.surfaces.voice.robin.main.MainActivity");
+            robin.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            mContext.startActivityAsUser(robin, UserHandle.CURRENT);
+            return;
+        } catch (Exception ignored) {
         }
         Intent intent = new Intent(Intent.ACTION_ASSIST);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

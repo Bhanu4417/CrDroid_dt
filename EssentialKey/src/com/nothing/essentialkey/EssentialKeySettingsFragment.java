@@ -131,7 +131,7 @@ public class EssentialKeySettingsFragment extends PreferenceFragmentCompat {
         }
         if ((Constants.ACTION_OPEN_APP.equals(action) || Constants.ACTION_ASSISTANT.equals(action))
                 && pkg != null && !pkg.isEmpty()) {
-            if (Constants.SYSTEM_DEFAULT_ASSISTANT.equals(pkg)) {
+            if (Constants.SYSTEM_DEFAULT_ASSISTANT.equals(pkg) || Constants.GEMINI_PKG.equals(pkg)) {
                 label = label + " (" + getString(R.string.essential_key_system_assistant) + ")";
             } else {
                 String appName = getAppLabel(pkg);
@@ -154,16 +154,17 @@ public class EssentialKeySettingsFragment extends PreferenceFragmentCompat {
     private void showAssistantPicker(ListPreference pref, String actionKey, String pkgKey) {
         PackageManager pm = requireContext().getPackageManager();
         Map<String, String> candidates = new LinkedHashMap<>();
-        candidates.put(Constants.SYSTEM_DEFAULT_ASSISTANT, getString(R.string.essential_key_system_assistant));
+        candidates.put(Constants.GEMINI_PKG, getString(R.string.essential_key_system_assistant));
 
         for (String knownPkg : Constants.KNOWN_AI_PACKAGES) {
-            if (pm.getLaunchIntentForPackage(knownPkg) != null) {
+            if (!candidates.containsKey(knownPkg) && pm.getLaunchIntentForPackage(knownPkg) != null) {
                 candidates.put(knownPkg, getAppLabel(knownPkg));
             }
         }
         Intent assistIntent = new Intent(Intent.ACTION_ASSIST);
         for (ResolveInfo ri : pm.queryIntentActivities(assistIntent, 0)) {
             String p = ri.activityInfo.packageName;
+            if ("com.google.android.googlequicksearchbox".equals(p)) continue;
             if (!candidates.containsKey(p) && pm.getLaunchIntentForPackage(p) != null) {
                 candidates.put(p, getAppLabel(p));
             }
@@ -171,6 +172,7 @@ public class EssentialKeySettingsFragment extends PreferenceFragmentCompat {
         Intent voiceIntent = new Intent(VoiceInteractionService.SERVICE_INTERFACE);
         for (ResolveInfo ri : pm.queryIntentServices(voiceIntent, 0)) {
             String p = ri.serviceInfo.packageName;
+            if ("com.google.android.googlequicksearchbox".equals(p)) continue;
             if (!candidates.containsKey(p) && pm.getLaunchIntentForPackage(p) != null) {
                 candidates.put(p, getAppLabel(p));
             }

@@ -29,10 +29,10 @@ public final class Constants {
     public static final String DEFAULT_LONG = ACTION_FLASHLIGHT;
 
     public static final String SYSTEM_DEFAULT_ASSISTANT = "system_default";
+    public static final String GEMINI_PKG = "com.google.android.apps.bard";
 
     public static final String[] KNOWN_AI_PACKAGES = new String[] {
         "com.google.android.apps.bard",
-        "com.google.android.googlequicksearchbox",
         "com.anthropic.claude",
         "com.openai.chatgpt",
         "ai.perplexity.app.android",

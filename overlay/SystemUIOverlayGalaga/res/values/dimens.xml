@@ -15,4 +15,6 @@
     <item name="pixel_pitch" format="float" type="dimen">65.5</item>
     <!-- Lower gesture navigation handle pill slightly toward bottom edge (default 10dp) -->
     <dimen name="navigation_handle_bottom">6dp</dimen>
+    <!-- Disable expensive per-notification live blur passes to keep QS 120 FPS on Mali-G615 -->
+    <dimen name="notification_background_blur_radius">0dp</dimen>
 </resources>
