@@ -69,9 +69,7 @@ ro.vendor.mtk_log_hide_gps=0
 
 # Graphic
 debug.mediatek.disp_decompress=1
-debug.renderengine.backend=skiavkthreaded
-ro.sf.blurs_are_expensive=0
-persist.sys.sf.disable_blurs=0
+debug.renderengine.backend=skiaglthreaded
 ro.hardware.egl=mali
 ro.hardware.gralloc=common
 ro.hardware.hwcomposer=mtk_common
