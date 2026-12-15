@@ -21,6 +21,7 @@ TARGET_FACE_UNLOCK_SUPPORTED := false
 $(call inherit-product-if-exists, vendor/pixel/gms/products/gms.mk)
 
 TARGET_BOOT_ANIMATION_RES := 1080
+TARGET_HAS_UDFPS := true
 
 PRODUCT_NAME := lineage_Galaga
 PRODUCT_DEVICE := Galaga
