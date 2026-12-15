@@ -17,7 +17,7 @@ $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 # Full Pixel GApps + Face Unlock
 DONT_DEXPREOPT_PREBUILTS := true
 WITH_GMS := true
-TARGET_FACE_UNLOCK_SUPPORTED ?= true
+TARGET_FACE_UNLOCK_SUPPORTED := false
 $(call inherit-product-if-exists, vendor/pixel/gms/products/gms.mk)
 
 TARGET_BOOT_ANIMATION_RES := 1080
