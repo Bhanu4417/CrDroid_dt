@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/essential_key_title">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="essential_key_enabled"
+        android:title="@string/essential_key_enable"
+        android:defaultValue="true" />
+
+    <PreferenceCategory
+        android:key="cat_triggers"
+        android:title="@string/essential_key_cat_triggers">
+
+        <ListPreference
+            android:key="essential_key_single"
+            android:title="@string/essential_key_single_press"
+            android:entries="@array/essential_key_action_entries"
+            android:entryValues="@array/essential_key_action_values"
+            android:defaultValue="assistant" />
+
+        <ListPreference
+            android:key="essential_key_double"
+            android:title="@string/essential_key_double_press"
+            android:entries="@array/essential_key_action_entries"
+            android:entryValues="@array/essential_key_action_values"
+            android:defaultValue="camera" />
+
+        <ListPreference
+            android:key="essential_key_long"
+            android:title="@string/essential_key_long_press"
+            android:entries="@array/essential_key_action_entries"
+            android:entryValues="@array/essential_key_action_values"
+            android:defaultValue="flashlight" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="cat_options"
+        android:title="@string/essential_key_cat_options">
+
+        <SwitchPreferenceCompat
+            android:key="essential_key_haptic"
+            android:title="@string/essential_key_haptic_title"
+            android:summary="@string/essential_key_haptic_summary"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="essential_key_screen_off"
+            android:title="@string/essential_key_screen_off_title"
+            android:summary="@string/essential_key_screen_off_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+</PreferenceScreen>

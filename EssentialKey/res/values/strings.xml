@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="essential_key_title">Essential Key</string>
+    <string name="essential_key_summary">Customize side key actions</string>
+    <string name="essential_key_enable">Use Essential Key</string>
+    <string name="essential_key_cat_triggers">Key Triggers</string>
+    <string name="essential_key_single_press">Single Press</string>
+    <string name="essential_key_double_press">Double Press</string>
+    <string name="essential_key_long_press">Long Press</string>
+    <string name="essential_key_cat_options">Options</string>
+    <string name="essential_key_haptic_title">Haptic feedback</string>
+    <string name="essential_key_haptic_summary">Vibrate when Essential Key triggers an action</string>
+    <string name="essential_key_screen_off_title">Allow when screen is off</string>
+    <string name="essential_key_screen_off_summary">Trigger actions while the display is off</string>
+    <string name="essential_key_pick_app">Choose app</string>
+    <string name="essential_key_pick_assistant">Choose assistant</string>
+    <string name="essential_key_system_assistant">System default assistant</string>
+    <string name="essential_key_other_app">Pick any installed app…</string>
+
+    <string-array name="essential_key_action_entries">
+        <item>None</item>
+        <item>Open App</item>
+        <item>Launch Assistant</item>
+        <item>Open Camera</item>
+        <item>Toggle Flashlight</item>
+        <item>Take Screenshot</item>
+        <item>Play / Pause Media</item>
+        <item>Cycle Ringer Mode</item>
+        <item>Toggle Do Not Disturb</item>
+        <item>Toggle Auto-Rotate</item>
+        <item>Open Recents</item>
+    </string-array>
+
+    <string-array name="essential_key_action_values" translatable="false">
+        <item>none</item>
+        <item>open_app</item>
+        <item>assistant</item>
+        <item>camera</item>
+        <item>flashlight</item>
+        <item>screenshot</item>
+        <item>media_play_pause</item>
+        <item>ringer_mode</item>
+        <item>dnd</item>
+        <item>auto_rotate</item>
+        <item>recents</item>
+    </string-array>
+</resources>

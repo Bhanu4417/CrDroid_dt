@@ -327,7 +327,6 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/google/pixel/thermal \
     hardware/lineage/interfaces/power-libperfmgr \
     hardware/mediatek \
-    hardware/mediatek/libion_mtk \
     hardware/mediatek/libmtkperf_client
 
 # Thermal
@@ -372,4 +371,12 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml
 
 # Inherit the proprietary files
+
+# Essential Key
+PRODUCT_PACKAGES += \
+    EssentialKey
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/EssentialKey/privapp-permissions-com.nothing.essentialkey.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.nothing.essentialkey.xml
+
 $(call inherit-product, vendor/nothing/Galaga/Galaga-vendor.mk)
