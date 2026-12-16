@@ -2,6 +2,9 @@ package com.nothing.essentialkey;
 
 import android.app.KeyguardManager;
 import android.app.NotificationManager;
+import android.app.SearchManager;
+import android.os.Bundle;
+import com.android.internal.app.AssistUtils;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
@@ -273,28 +276,18 @@ public class KeyHandler implements DeviceKeyHandler {
             launchPackage(pkg);
             return;
         }
-        // Prefer Gemini directly
-        PackageManager pm = mContext.getPackageManager();
-        Intent gemini = pm.getLaunchIntentForPackage(Constants.GEMINI_PKG);
-        if (gemini != null) {
-            gemini.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
-            try {
-                mContext.startActivityAsUser(gemini, UserHandle.CURRENT);
-                return;
-            } catch (Exception e) {
-                Log.w(TAG, "Failed to launch Gemini app", e);
-            }
-        }
-        // Try Gemini voice overlay inside Google app
+        // Launch the system Gemini Assistant overlay (floating bottom sheet), not the full app
         try {
-            Intent robin = new Intent();
-            robin.setClassName(
-                    "com.google.android.googlequicksearchbox",
-                    "com.google.android.apps.search.assistant.surfaces.voice.robin.main.MainActivity");
-            robin.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            mContext.startActivityAsUser(robin, UserHandle.CURRENT);
-            return;
-        } catch (Exception ignored) {
+            SearchManager searchManager = mContext.getSystemService(SearchManager.class);
+            if (searchManager != null) {
+                Bundle args = new Bundle();
+                args.putLong(Intent.EXTRA_TIME, SystemClock.uptimeMillis());
+                args.putInt(AssistUtils.INVOCATION_TYPE_KEY, AssistUtils.INVOCATION_TYPE_ASSIST_BUTTON);
+                searchManager.launchAssist(args);
+                return;
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "SearchManager.launchAssist failed", e);
         }
         Intent intent = new Intent(Intent.ACTION_ASSIST);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
