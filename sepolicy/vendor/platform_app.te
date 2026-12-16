@@ -7,3 +7,24 @@ get_prop(platform_app, vendor_face_config_prop)
 set_prop(platform_app, system_face_config_prop)
 allow platform_app face_vendor_data_file:dir create_dir_perms;
 allow platform_app face_vendor_data_file:file create_file_perms;
+
+# MediaTek camera HALs for SDK 36 platform apps (NTCamera on Android 17)
+hal_client_domain(platform_app_36, hal_mtk_bgs)
+hal_client_domain(platform_app_36, hal_mtk_uievent)
+hal_client_domain(platform_app_36, hal_mtk_postproc)
+hal_client_domain(platform_app_36, hal_mtk_aov)
+hal_client_domain(platform_app_36, hal_mtk_isphal)
+hal_client_domain(platform_app_36, hal_mtk_pq)
+hal_client_domain(platform_app_36, hal_allocator)
+binder_call(platform_app_36, mtk_hal_camera)
+binder_call(mtk_hal_camera, platform_app_36)
+allow platform_app_36 sw_sync_device:chr_file rw_file_perms;
+allow platform_app_36 proc_mtk_jpeg:file rw_file_perms;
+allowxperm platform_app_36 proc_mtk_jpeg:file ioctl {
+    JPG_BRIDGE_DEC_IO_LOCK
+    JPG_BRIDGE_DEC_IO_WAIT
+    JPG_BRIDGE_DEC_IO_UNLOCK
+};
+allow platform_app_36 mdla_device:chr_file rw_file_perms;
+allow platform_app_36 vpu_device:chr_file rw_file_perms;
+get_prop(platform_app_36, vendor_mtk_cam_security_prop)
